@@ -1,3 +1,6 @@
+/* API Ref: http://api.qunitjs.com */
+/* globals Dexter:true, QUnit: true, expect: true */
+
 QUnit.module( 'Timer', {
     tearDown: function() {
         Dexter.restore();
@@ -5,6 +8,7 @@ QUnit.module( 'Timer', {
 });
 
 QUnit.test( 'defined function', function( assert ) {
+    expect( 2 );
     assert.equal( typeof Dexter.timer, 'function' );
 
     var ticker = Dexter.timer();
@@ -12,6 +16,8 @@ QUnit.test( 'defined function', function( assert ) {
 });
 
 QUnit.test( 'setTimeout function callback', function( assert ) {
+    expect( 1 );
+
     var timer = Dexter.timer(),
         ticked = false;
 
@@ -25,6 +31,8 @@ QUnit.test( 'setTimeout function callback', function( assert ) {
 });
 
 QUnit.test( 'setTimeout string callback', function( assert ) {
+    expect( 1 );
+
     var timer = Dexter.timer(),
         ticked = false;
 
@@ -37,6 +45,8 @@ QUnit.test( 'setTimeout string callback', function( assert ) {
 });
 
 QUnit.test( 'setInterval function callback', function( assert ) {
+    expect( 1 );
+
     var timer = Dexter.timer(),
         ticked = 0;
 
@@ -50,6 +60,8 @@ QUnit.test( 'setInterval function callback', function( assert ) {
 });
 
 QUnit.test( 'setInterval string callback', function( assert ) {
+    expect( 1 );
+
     var timer = Dexter.timer(),
         ticked = 0;
 
