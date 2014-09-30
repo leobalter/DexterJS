@@ -13,11 +13,18 @@ var Dexter = {
 		stored: []
 	},
 	timerArray = [],
-	restore, actions,
+	restore, actions, globalWindow,
 	originalTimeout = setTimeout,
 	originalInterval = setInterval,
 	originalClearTimeout = clearTimeout,
 	originalClearInterval = clearInterval;
+
+if ( typeof module !== 'undefined' &&  module.exports !== undefined ) {
+	/* global global */
+	globalWindow = global;
+} else {
+	globalWindow = window;
+}
 
 restore = function() {
 	this._seenObj[ this._seenMethod ] = this._oldCall;
@@ -101,10 +108,10 @@ DexterObj.prototype = {
 function Timer() {
 	if ( this instanceof Timer ) {
 		/* jshint -W020 */
-		setTimeout = fakeSetTimeout;
-		setInterval = fakeSetInterval;
-		clearTimeout = fakeClearTimer;
-		clearInterval = fakeClearTimer;
+		globalWindow.setTimeout = fakeSetTimeout;
+		globalWindow.setInterval = fakeSetInterval;
+		globalWindow.clearTimeout = fakeClearTimer;
+		globalWindow.clearInterval = fakeClearTimer;
 	} else {
 		return new Timer();
 	}
